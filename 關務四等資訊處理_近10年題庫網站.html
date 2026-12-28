@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>關務特考四等「資訊處理」近10年（105～115年）全真跨國考互動題庫</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --red-hot: #dc2626;
+      --red-hot-dark: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 800; }
+    .subtitle { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
+    .legend-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(220, 38, 38, 0.24);
+      border: 1px solid rgba(254, 202, 202, 0.6);
+      color: #fecaca;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .stat-label { font-size: 0.78rem; color: #cbd5e1; }
+    .stat-val { font-size: 1.28rem; font-weight: 800; margin-top: 2px; }
+    .stat-val.hot { color: #fca5a5; }
+
+    .container { max-width: 1140px; margin: 20px auto 60px; padding: 0 16px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .panel-toggle {
+      width: 100%;
+      background: #fff;
+      border: none;
+      padding: 13px 18px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-toggle:hover { background: #f8fafc; }
+    .panel-body {
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .panel-body.open { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.87rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .filter-row:last-child { margin-bottom: 0; }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .select-box, .search-input {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .search-input { min-width: 190px; flex: 1; }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      background: #fff;
+    }
+    .check-pill.red-pill {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-hot);
+    }
+    .btn-action {
+      border: 1px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-action.active { background: var(--primary); color: #fff; }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e2e8f0; color: var(--text); }
+
+    /* Pagination */
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.87rem;
+    }
+    .pager-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .page-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .page-btn:disabled { opacity: 0.45; cursor: default; }
+    .page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+
+    /* Question Cards */
+    .q-list { display: flex; flex-direction: column; gap: 16px; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .q-card.is-frequent {
+      border-left: 5px solid var(--red-hot);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.77rem;
+      font-weight: 700;
+    }
+    .badge-subject { background: #e0e7ff; color: #1e40af; }
+    .badge-exam { background: #f1f5f9; color: #334155; }
+    .badge-type { background: #ecfeff; color: #0e7490; }
+    .badge-red {
+      background: var(--red-bg);
+      color: var(--red-hot);
+      border: 1px solid var(--red-border);
+    }
+
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 8px 0 12px;
+      font-size: 0.91rem;
+      color: #334155;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .passage-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    /* Red text highlight on frequent questions */
+    .q-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 4px 0 12px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .q-title.frequent-red {
+      color: var(--red-hot-dark);
+    }
+    .q-title.mono-essay {
+      font-family: "Noto Sans TC", Consolas, "Microsoft JhengHei", monospace;
+      font-size: 0.94rem;
+    }
+    .frequent-note {
+      color: var(--red-hot);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: -6px 0 12px;
+    }
+
+    .options-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.94rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key { font-weight: 800; min-width: 28px; color: var(--primary); }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: #14532d; font-weight: 700; }
+    .opt-btn.correct .opt-key { color: var(--green); }
+    .opt-btn.wrong { border-color: var(--red-hot); background: var(--red-bg); color: #7f1d1d; }
+    .opt-btn.wrong .opt-key { color: var(--red-hot); }
+
+    .essay-area {
+      width: 100%;
+      min-height: 105px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: Consolas, "Noto Sans TC", monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background: #1e40af; }
+
+    .exp-box {
+      margin-top: 12px;
+      padding: 15px 17px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: none;
+    }
+    .exp-box.show { display: block; animation: fadeIn 0.18s ease-out; }
+    .exp-status {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .exp-status.ok { color: var(--green); }
+    .exp-status.no { color: var(--red-hot); }
+    .exp-status.info { color: var(--primary); }
+    .exp-content { font-size: 0.92rem; line-height: 1.72; }
+    .exp-content code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.87rem;
+    }
+    .exp-content pre.code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 8px 0;
+    }
+    .figure-box {
+      margin: 8px 0 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      text-align: center;
+    }
+    .figure-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+    .corr-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .auto-calc {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      font-size: 0.89rem;
+      color: #1e3a8a;
+    }
+    .exp-tip {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .self-check-bar { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .self-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .self-btn.pass.selected { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .self-btn.review.selected { background: var(--red-bg); border-color: var(--red-hot); color: var(--red-hot); }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1>關務特考四等「資訊處理」近 10 年（105～115年）全真跨國考題庫</h1>
+          <p class="subtitle">完整收錄考選部 306 份官方去重試卷（關務四等、身障四等、普考、地方特考四等、鐵路員級、外交四等、調查局四等、原住民四等）｜ <strong>作答後立即顯示官方正解與白話詳解</strong></p>
+        </div>
+        <div class="legend-red">🔴 紅字標題＝近10年高頻常考／跨考重複必背題</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">目前篩選題數</div>
+          <div class="stat-val" id="stat-total">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">全庫作答進度</div>
+          <div class="stat-val" id="stat-answered">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">目前條件正確率</div>
+          <div class="stat-val" id="stat-accuracy">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">常考紅字題掌握</div>
+          <div class="stat-val hot" id="stat-hot">0 / 0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <button class="panel-toggle" id="toggle-cross" type="button">
+        <span>📚 點擊展開：近 10 年跨考試「資訊處理同等考科」對照說明（全庫 7,380 題來源一覽）</span>
+        <span id="cross-arrow">▼</span>
+      </button>
+      <div class="panel-body" id="cross-body">
+        <p style="margin:10px 0 6px;font-size:0.89rem;color:#334155;">
+          本題庫直接解析自考選部「考畢試題查詢平臺」105～115 年官方試題、標準答案與更正答案 PDF（共 306 份去重試卷），整合 <strong>6,850 題選擇題 ＋ 530 題申論與程式設計題（共 7,380 題，每題皆附完整詳解）</strong>：
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>考試別</th>
+              <th>收錄年度與題數</th>
+              <th>專業與共同考科涵蓋</th>
+              <th>備考攻略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>關務特考四等</strong>（含身障共用卷）</td>
+              <td>105～115 年（1,716 題）</td>
+              <td>計算機概要、程式設計／程式語言概要、外國文（英文）、法學知識、國文</td>
+              <td>主戰場！5 科總平均計分，英文與計概務必搶高分。</td>
+            </tr>
+            <tr>
+              <td><strong>地方特考四等</strong>（含離島・電子共用）</td>
+              <td>105～115 年（1,739 題）</td>
+              <td>計算機概要、程式設計概要、法學知識與英文、國文、資料處理／資通安全／資管</td>
+              <td>考科與普考鏡像相同，含電子／電信工程共用計算機概要試題。</td>
+            </tr>
+            <tr>
+              <td><strong>普通考試（普考）</strong>（含電子共用）</td>
+              <td>105～115 年（1,692 題）</td>
+              <td>計算機概要、程式設計概要、法學知識與英文、國文、資料處理／資通安全／資管</td>
+              <td>113 起專業減為 3 科，與關務四等重疊度極高。</td>
+            </tr>
+            <tr>
+              <td><strong>外交特考四等（資訊組）</strong></td>
+              <td>105～115 年（810 題）</td>
+              <td>計算機概要、程式設計概要、外國文（英文）、綜合法政知識與國際關係、國文</td>
+              <td>同為四等且單科考《外國文（英文）》，英文與計概極具參考價值。</td>
+            </tr>
+            <tr>
+              <td><strong>鐵路特考員級</strong>（含電子工程）</td>
+              <td>105～112 年（550 題）</td>
+              <td>計算機概要、程式設計概要、資料處理、資訊管理、法學知識與英文、國文</td>
+              <td>同等四等難度，計算機與程式設計題型經典扎實。</td>
+            </tr>
+            <tr>
+              <td><strong>身心障礙特考四等</strong>（獨立卷）</td>
+              <td>105～115 年（517 題）</td>
+              <td>計算機概要、程式設計概要、資通網路與安全概要、基礎能力測驗</td>
+              <td>同梯次多科與關務四等共用，獨立卷亦完全對標四等命題。</td>
+            </tr>
+            <tr>
+              <td><strong>原住民族特考四等</strong>（電子工程）</td>
+              <td>105～114 年（200 題）</td>
+              <td>計算機概要（含數位邏輯與資料結構）</td>
+              <td>補充四等計算機概要之數位邏輯與程式追蹤練習。</td>
+            </tr>
+            <tr>
+              <td><strong>調查局特考四等</strong>（資訊科學組）</td>
+              <td>105～115 年（156 題）</td>
+              <td>系統分析與設計概要、資料庫應用概要、電腦網路概要、綜合法政知識與英文</td>
+              <td>補強跨考資料庫、網路與系統分析申論實戰。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="filter-row">
+        <div class="tab-group" id="subject-tabs">
+          <button class="tab-btn active" data-subject="ALL">全部科目</button>
+          <button class="tab-btn" data-subject="計算機概要">計算機概要</button>
+          <button class="tab-btn" data-subject="程式設計概要">程式設計概要</button>
+          <button class="tab-btn" data-subject="外國文(英文)">外國文(英文)</button>
+          <button class="tab-btn" data-subject="法學知識">法學知識</button>
+          <button class="tab-btn" data-subject="國文">國文</button>
+          <button class="tab-btn" data-subject="跨考擴充(資通網安・資料處理・資管)">跨考擴充(資通/資處/資管)</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <select class="select-box" id="exam-filter" title="依考試來源篩選">
+          <option value="ALL">全部考試來源</option>
+          <option value="關務四等">關務四等（含身障共用）</option>
+          <option value="身障四等">身心障礙四等（獨立卷）</option>
+          <option value="普通考試">普通考試（普考）</option>
+          <option value="地方特考四等">地方特考四等（含離島）</option>
+          <option value="鐵路特考員級">鐵路特考員級</option>
+          <option value="外交行政四等">外交行政四等（資訊組）</option>
+          <option value="調查局四等">調查局四等（資訊科學組）</option>
+          <option value="原住民族四等">原住民族四等（電子工程）</option>
+        </select>
+
+        <select class="select-box" id="year-filter" title="依考試年度篩選">
+          <option value="ALL">全部年度（105～115年）</option>
+          <option value="115">115 年 (2026)</option>
+          <option value="114">114 年 (2025)</option>
+          <option value="113">113 年 (2024)</option>
+          <option value="112">112 年 (2023)</option>
+          <option value="111">111 年 (2022)</option>
+          <option value="110">110 年 (2021)</option>
+          <option value="109">109 年 (2020)</option>
+          <option value="108">108 年 (2019)</option>
+          <option value="107">107 年 (2018)</option>
+          <option value="106">106 年 (2017)</option>
+          <option value="105">105 年 (2016)</option>
+        </select>
+
+        <select class="select-box" id="type-filter" title="依題型篩選">
+          <option value="ALL">全部題型</option>
+          <option value="mcq">選擇題（官方標準答案）</option>
+          <option value="essay">申論與程式設計實作題</option>
+        </select>
+
+        <label class="check-pill red-pill">
+          <input type="checkbox" id="only-frequent" />
+          🔴 只看常考紅字題
+        </label>
+
+        <label class="check-pill">
+          <input type="checkbox" id="only-wrong" />
+          只看錯題／待加強
+        </label>
+
+        <label class="check-pill">
+          <input type="checkbox" id="only-unanswered" />
+          只看未作答
+        </label>
+      </div>
+      <div class="filter-row">
+        <input class="search-input" type="search" id="keyword-input" placeholder="搜尋關鍵字（如：補數、IEEE 754、CIDR、釋字、指標、Python、smuggle…）" />
+        <button class="btn-action" type="button" id="random-btn">🎲 隨機抽 20 題模擬測驗</button>
+        <button class="btn-secondary" type="button" id="reset-btn">重設作答紀錄</button>
+      </div>
+    </section>
+
+    <div class="pager" id="pager-top"></div>
+    <section class="q-list" id="q-list"></section>
+    <div class="pager" id="pager-bottom"></div>
+  </main>
+
+  <script src="questions_db.js"></script>
+  <script>
+    const QUESTIONS = window.QUESTION_BANK || [];
+    const STORAGE_KEY = "customs_exam_lv4_10yr_full_v2";
+    const PAGE_SIZE = 20;
+
+    let state = {
+      answers: {},
+      results: {},
+      subject: "ALL",
+      examGroup: "ALL",
+      year: "ALL",
+      qType: "ALL",
+      onlyFrequent: false,
+      onlyWrong: false,
+      onlyUnanswered: false,
+      keyword: "",
+      page: 1,
+      randomIds: null // null or Set/Array of 20 random IDs
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (saved.answers) state.answers = saved.answers;
+      if (saved.results) state.results = saved.results;
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          results: state.results
+        }));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFilteredQuestions() {
+      if (state.randomIds) {
+        const idMap = new Map(QUESTIONS.map(q => [q.id, q]));
+        return state.randomIds.map(id => idMap.get(id)).filter(Boolean);
+      }
+      const kw = state.keyword.trim().toLowerCase();
+      return QUESTIONS.filter(q => {
+        if (state.subject !== "ALL" && q.subject !== state.subject) return false;
+        if (state.examGroup !== "ALL" && q.examGroup !== state.examGroup) return false;
+        if (state.year !== "ALL" && String(q.roc) !== state.year) return false;
+        if (state.qType !== "ALL" && q.qType !== state.qType) return false;
+        if (state.onlyFrequent && !q.isFrequent) return false;
+        if (state.onlyWrong && state.results[q.id] !== false) return false;
+        if (state.onlyUnanswered && state.results.hasOwnProperty(q.id)) return false;
+        if (kw) {
+          const hay = (q.title + " " + q.examLabel + " " + (q.passage || "") + " " + (q.frequentReason || "") + " " + (q.options || []).join(" ")).toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateStats(filteredList) {
+      const answeredCount = Object.keys(state.results).length;
+      const answeredInFilter = filteredList.filter(q => state.results.hasOwnProperty(q.id));
+      const correctInFilter = answeredInFilter.filter(q => state.results[q.id] === true);
+      const hotAll = QUESTIONS.filter(q => q.isFrequent);
+      const hotPass = hotAll.filter(q => state.results[q.id] === true);
+
+      document.getElementById("stat-total").textContent = filteredList.length.toLocaleString();
+      document.getElementById("stat-answered").textContent = `${answeredCount.toLocaleString()} / ${QUESTIONS.length.toLocaleString()}`;
+      if (answeredInFilter.length > 0) {
+        const pct = Math.round((correctInFilter.length / answeredInFilter.length) * 100);
+        document.getElementById("stat-accuracy").textContent = `${pct}% (${correctInFilter.length}/${answeredInFilter.length})`;
+      } else {
+        document.getElementById("stat-accuracy").textContent = "—";
+      }
+      document.getElementById("stat-hot").textContent = `${hotPass.length.toLocaleString()} / ${hotAll.length.toLocaleString()}`;
+    }
+
+    function renderPager(el, totalItems, totalPages) {
+      if (totalItems === 0) { el.innerHTML = ""; return; }
+      const start = (state.page - 1) * PAGE_SIZE + 1;
+      const end = Math.min(totalItems, state.page * PAGE_SIZE);
+      const modeText = state.randomIds ? "🎲 隨機模擬測驗模式（20 題）｜ " : "";
+      el.innerHTML = `
+        <div>${modeText}顯示第 <strong>${start}～${end}</strong> 題（共 <strong>${totalItems.toLocaleString()}</strong> 題，第 ${state.page} / ${totalPages} 頁）</div>
+        <div class="pager-btns">
+          <button type="button" class="page-btn" data-page="1" ${state.page <= 1 ? "disabled" : ""}>第一頁</button>
+          <button type="button" class="page-btn" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>上一頁</button>
+          <button type="button" class="page-btn" data-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""}>下一頁</button>
+          <button type="button" class="page-btn" data-page="${totalPages}" ${state.page >= totalPages ? "disabled" : ""}>最後頁</button>
+        </div>
+      `;
+    }
+
+    function getAccepted(q) {
+      return Array.isArray(q.accepted) && q.accepted.length ? q.accepted : [q.answer];
+    }
+
+    function buildExplanationHtml(q, isAnswered, isCorrect) {
+      if (!isAnswered) return "";
+      const letters = ["A", "B", "C", "D"];
+      const accepted = getAccepted(q);
+      let statusHtml = "";
+      if (q.qType === "mcq") {
+        const ansLabel = accepted.length === 4
+          ? "一律給分（A、B、C、D 皆給分）"
+          : accepted.map(i => `(${letters[i]}) ${escapeHtml(q.options[i] || "")}`).join(" 或 ");
+        statusHtml = isCorrect
+          ? `<div class="exp-status ok">✔ 答對了！官方標準答案為 ${accepted.length === 4 ? "一律給分" : accepted.map(i => `(${letters[i]})`).join("／")}</div>`
+          : `<div class="exp-status no">✘ 答錯了！官方標準答案為 ${ansLabel}</div>`;
+      } else {
+        statusHtml = `<div class="exp-status info">📘 已送出作答！請對照下方詳細擬答與考點解析進行自我檢核：</div>`;
+      }
+
+      const corrHtml = q.corrNote ? `<div class="corr-note">📢 ${escapeHtml(q.corrNote)}</div>` : "";
+      const body = q.exp || "<p>本題詳解建置中。</p>";
+      const tipHtml = q.tip ? `<div class="exp-tip">💡 考場速記口訣／提醒：${escapeHtml(q.tip)}</div>` : "";
+
+      let selfHtml = "";
+      if (q.qType === "essay") {
+        selfHtml = `<div class="self-check-bar">
+          <span style="font-size:0.84rem;font-weight:700;color:#475569;">自我檢核紀錄：</span>
+          <button type="button" class="self-btn pass ${isCorrect === true ? "selected" : ""}" data-action="self-mark" data-qid="${q.id}" data-pass="1">✔ 我掌握重點了</button>
+          <button type="button" class="self-btn review ${isCorrect === false ? "selected" : ""}" data-action="self-mark" data-qid="${q.id}" data-pass="0">★ 加入錯題／再複習</button>
+        </div>`;
+      }
+
+      return `${statusHtml}${corrHtml}<div class="exp-content">${body}</div>${tipHtml}${selfHtml}`;
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById("q-list");
+      const filtered = getFilteredQuestions();
+      updateStats(filtered);
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+
+      renderPager(document.getElementById("pager-top"), filtered.length, totalPages);
+      renderPager(document.getElementById("pager-bottom"), filtered.length, totalPages);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">找不到符合條件的題目，請放寬篩選條件或清除搜尋關鍵字。</div>`;
+        return;
+      }
+
+      const startIdx = (state.page - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      listEl.innerHTML = pageItems.map((q, i) => {
+        const displayNum = startIdx + i + 1;
+        const isAnswered = state.results.hasOwnProperty(q.id);
+        const userAns = state.answers[q.id];
+        const isCorrect = state.results[q.id];
+        const typeLabel = q.qType === "mcq" ? "單選題" : "申論／程式實作";
+
+        let passageHtml = "";
+        if (q.passage) {
+          passageHtml = `<div class="passage-box"><div class="passage-label">📖 題組短文／閱讀文章：</div>${escapeHtml(q.passage)}</div>`;
+        }
+
+        let figureHtml = "";
+        if (q.figure) {
+          figureHtml = `<div class="figure-box"><img src="${escapeHtml(q.figure)}" alt="試題附圖" loading="lazy" /></div>`;
+        }
+
+        let bodyHtml = "";
+        if (q.qType === "mcq") {
+          const letters = ["A", "B", "C", "D"];
+          const accepted = getAccepted(q);
+          bodyHtml = `<div class="options-grid">` + q.options.map((opt, oi) => {
+            let cls = "opt-btn";
+            if (isAnswered) {
+              if (accepted.includes(oi)) cls += " correct";
+              else if (userAns === oi) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${oi}" ${isAnswered ? "disabled" : ""}>
+              <span class="opt-key">(${letters[oi]})</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>`;
+          }).join("") + `</div>`;
+        } else {
+          const savedText = typeof userAns === "string" ? userAns : "";
+          bodyHtml = `<div>
+            <textarea class="essay-area" id="${q.id}-essay" placeholder="在此練習寫下你的程式碼、要點或申論大綱（點擊送出後立即顯示考點詳解）...">${escapeHtml(savedText)}</textarea>
+            <button type="button" class="btn-submit" data-action="submit-essay" data-qid="${q.id}">送出作答並顯示詳解</button>
+          </div>`;
+        }
+
+        return `<article class="q-card ${q.isFrequent ? "is-frequent" : ""}" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="badge badge-subject">${escapeHtml(q.subject)}</span>
+            <span class="badge badge-exam">${escapeHtml(q.examLabel)}</span>
+            <span class="badge badge-type">${typeLabel}</span>
+            ${q.isFrequent ? `<span class="badge badge-red">🔴 近10年常考必背題</span>` : ""}
+          </div>
+          ${passageHtml}
+          <div class="q-title ${q.isFrequent ? "frequent-red" : ""} ${q.qType === "essay" ? "mono-essay" : ""}">${displayNum}. ${escapeHtml(q.title)}</div>
+          ${figureHtml}
+          ${q.isFrequent && q.frequentReason ? `<div class="frequent-note">🔴 常考標記原因：${escapeHtml(q.frequentReason)}</div>` : ""}
+          ${bodyHtml}
+          <div class="exp-box ${isAnswered ? "show" : ""}" id="exp-${q.id}">
+            ${buildExplanationHtml(q, isAnswered, isCorrect)}
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function clearRandomAndRender() {
+      state.randomIds = null;
+      const rBtn = document.getElementById("random-btn");
+      rBtn.classList.remove("active");
+      rBtn.textContent = "🎲 隨機抽 20 題模擬測驗";
+      state.page = 1;
+      renderQuestions();
+    }
+
+    // ==================== EVENTS ====================
+    document.getElementById("toggle-cross").addEventListener("click", () => {
+      const body = document.getElementById("cross-body");
+      const arrow = document.getElementById("cross-arrow");
+      body.classList.toggle("open");
+      arrow.textContent = body.classList.contains("open") ? "▲" : "▼";
+    });
+
+    document.getElementById("subject-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll("#subject-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.subject = btn.dataset.subject;
+      clearRandomAndRender();
+    });
+
+    document.getElementById("exam-filter").addEventListener("change", (e) => {
+      state.examGroup = e.target.value;
+      clearRandomAndRender();
+    });
+
+    document.getElementById("year-filter").addEventListener("change", (e) => {
+      state.year = e.target.value;
+      clearRandomAndRender();
+    });
+
+    document.getElementById("type-filter").addEventListener("change", (e) => {
+      state.qType = e.target.value;
+      clearRandomAndRender();
+    });
+
+    document.getElementById("only-frequent").addEventListener("change", (e) => {
+      state.onlyFrequent = e.target.checked;
+      clearRandomAndRender();
+    });
+
+    document.getElementById("only-wrong").addEventListener("change", (e) => {
+      state.onlyWrong = e.target.checked;
+      clearRandomAndRender();
+    });
+
+    document.getElementById("only-unanswered").addEventListener("change", (e) => {
+      state.onlyUnanswered = e.target.checked;
+      clearRandomAndRender();
+    });
+
+    let kwTimer = null;
+    document.getElementById("keyword-input").addEventListener("input", (e) => {
+      clearTimeout(kwTimer);
+      kwTimer = setTimeout(() => {
+        state.keyword = e.target.value;
+        clearRandomAndRender();
+      }, 180);
+    });
+
+    document.getElementById("random-btn").addEventListener("click", () => {
+      const btn = document.getElementById("random-btn");
+      if (state.randomIds) {
+        clearRandomAndRender();
+        return;
+      }
+      const pool = getFilteredQuestions();
+      if (pool.length === 0) return;
+      const copy = pool.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      state.randomIds = copy.slice(0, 20).map(q => q.id);
+      state.page = 1;
+      btn.classList.add("active");
+      btn.textContent = "↩ 結束模擬（返回全部題庫）";
+      renderQuestions();
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      if (!confirm("確定要清除全部作答紀錄並重新統計嗎？")) return;
+      state.answers = {};
+      state.results = {};
+      saveState();
+      renderQuestions();
+    });
+
+    function handlePagerClick(e) {
+      const btn = e.target.closest(".page-btn");
+      if (!btn || btn.disabled) return;
+      state.page = Number(btn.dataset.page);
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.getElementById("pager-top").addEventListener("click", handlePagerClick);
+    document.getElementById("pager-bottom").addEventListener("click", handlePagerClick);
+
+    // Update a single card in-place on answer so scroll position stays rock-steady!
+    document.getElementById("q-list").addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".opt-btn");
+      if (optBtn && !optBtn.disabled) {
+        const qid = optBtn.dataset.qid;
+        const optIdx = Number(optBtn.dataset.opt);
+        const q = QUESTIONS.find(x => x.id === qid);
+        if (!q) return;
+        const accepted = getAccepted(q);
+        state.answers[qid] = optIdx;
+        state.results[qid] = accepted.includes(optIdx);
+        saveState();
+
+        const card = document.getElementById(`card-${qid}`);
+        card.querySelectorAll(".opt-btn").forEach((b, oi) => {
+          b.disabled = true;
+          if (accepted.includes(oi)) b.classList.add("correct");
+          else if (oi === optIdx) b.classList.add("wrong");
+        });
+        const expBox = document.getElementById(`exp-${qid}`);
+        expBox.innerHTML = buildExplanationHtml(q, true, state.results[qid]);
+        expBox.classList.add("show");
+        updateStats(getFilteredQuestions());
+        return;
+      }
+
+      const essayBtn = e.target.closest('[data-action="submit-essay"]');
+      if (essayBtn) {
+        const qid = essayBtn.dataset.qid;
+        const q = QUESTIONS.find(x => x.id === qid);
+        if (!q) return;
+        state.answers[qid] = document.getElementById(`${qid}-essay`).value;
+        if (!state.results.hasOwnProperty(qid)) state.results[qid] = true;
+        saveState();
+        const expBox = document.getElementById(`exp-${qid}`);
+        expBox.innerHTML = buildExplanationHtml(q, true, state.results[qid]);
+        expBox.classList.add("show");
+        updateStats(getFilteredQuestions());
+        return;
+      }
+
+      const selfBtn = e.target.closest('[data-action="self-mark"]');
+      if (selfBtn) {
+        const qid = selfBtn.dataset.qid;
+        const q = QUESTIONS.find(x => x.id === qid);
+        state.results[qid] = selfBtn.dataset.pass === "1";
+        saveState();
+        const expBox = document.getElementById(`exp-${qid}`);
+        expBox.innerHTML = buildExplanationHtml(q, true, state.results[qid]);
+        updateStats(getFilteredQuestions());
+      }
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>

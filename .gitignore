@@ -1,0 +1,8 @@
+# Ignore local helper scripts
+generate_explanations.py
+scratch_gen.py
+*.log
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db
