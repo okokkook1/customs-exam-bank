@@ -589,6 +589,7 @@
 
         <select class="select-box" id="year-filter" title="依考試年度篩選">
           <option value="ALL">全部年度（105～115年）</option>
+          <option value="RECENT5">近五年（111～115年）</option>
           <option value="115">115 年 (2026)</option>
           <option value="114">114 年 (2025)</option>
           <option value="113">113 年 (2024)</option>
@@ -688,7 +689,11 @@
       return QUESTIONS.filter(q => {
         if (state.subject !== "ALL" && q.subject !== state.subject) return false;
         if (state.examGroup !== "ALL" && q.examGroup !== state.examGroup) return false;
-        if (state.year !== "ALL" && String(q.roc) !== state.year) return false;
+        if (state.year === "RECENT5") {
+          if (Number(q.roc) < 111) return false;
+        } else if (state.year !== "ALL" && String(q.roc) !== state.year) {
+          return false;
+        }
         if (state.qType !== "ALL" && q.qType !== state.qType) return false;
         if (state.onlyFrequent && !q.isFrequent) return false;
         if (state.onlyWrong && state.results[q.id] !== false) return false;
